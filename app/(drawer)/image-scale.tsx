@@ -18,9 +18,7 @@ import Animated, {
   withTiming,
 } from "react-native-reanimated";
 
-// public domain photo via Unsplash source
-const IMAGE_URI =
-  "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&q=80";
+const LOCAL_IMAGE = require("@/assets/images/image.jpg");
 
 const MIN_SCALE = 0.5;
 const MAX_SCALE = 5;
@@ -85,7 +83,7 @@ export default function ImageScaleScreen() {
           <GestureDetector gesture={composed}>
             <Animated.View style={[styles.imageWrapper, animatedStyle]}>
               <Image
-                source={{ uri: IMAGE_URI }}
+                source={LOCAL_IMAGE}
                 style={styles.image}
                 contentFit="contain"
                 transition={200}

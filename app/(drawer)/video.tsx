@@ -11,8 +11,7 @@ import {
   View,
 } from "react-native";
 
-const VIDEO_URI =
-  "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4";
+const LOCAL_VIDEO = require("@/assets/video/video.mp4");
 
 export default function VideoScreen() {
   const videoRef = useRef<Video>(null);
@@ -42,7 +41,7 @@ export default function VideoScreen() {
           )}
           <Video
             ref={videoRef}
-            source={{ uri: VIDEO_URI }}
+            source={LOCAL_VIDEO}
             style={styles.video}
             resizeMode={ResizeMode.CONTAIN}
             useNativeControls

@@ -13,8 +13,7 @@ import {
   View,
 } from "react-native";
 
-const AUDIO_URI =
-  "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3";
+const LOCAL_AUDIO = require("@/assets/audio/AgusAlvarez & Luke Bergs - The Feeling (freetouse.com).mp3");
 
 type PlayState = "loading" | "ready" | "playing" | "paused" | "error";
 
@@ -51,7 +50,7 @@ export default function AudioScreen() {
     const load = async () => {
       await Audio.setAudioModeAsync({ playsInSilentModeIOS: true });
       const { sound: s } = await Audio.Sound.createAsync(
-        { uri: AUDIO_URI },
+        LOCAL_AUDIO,
         { shouldPlay: false },
         onPlaybackStatus,
       );
@@ -108,10 +107,10 @@ export default function AudioScreen() {
         <View style={[styles.artwork, { backgroundColor: colors.tint + "15" }]}>
           <MaterialIcons name="music-note" size={64} color={colors.tint} />
           <ThemedText style={[styles.trackName, { color: colors.text }]}>
-            SoundHelix Song 1
+            The Feeling
           </ThemedText>
           <ThemedText style={[styles.trackArtist, { color: colors.icon }]}>
-            Thomas Bergersen
+            AgusAlvarez & Luke Bergs
           </ThemedText>
         </View>
 
